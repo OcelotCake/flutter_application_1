@@ -2,12 +2,10 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/models/tarefa_model.dart';
 import 'package:flutter_application_1/pages/tarefa_form_page.dart';
-//import 'package:flutter/services.dart';
-//import 'package:flutter/rendering.dart';
 import 'package:flutter_application_1/widgets/subtitulo_widget.dart';
 
 class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title, required this.subtitulo});
+  MyHomePage({super.key, required this.title, required this.subtitulo});
 
   final String title;
   final String subtitulo;
@@ -16,47 +14,44 @@ class MyHomePage extends StatefulWidget {
   State<MyHomePage> createState() => _MyHomePageState();
 }
 
+class StatefulWidget {
+}
+
 class _MyHomePageState extends State<MyHomePage> {
   List<Tarefa> tarefas = [];
-
   bool isLoading = true;
 
-  //AJUDA A MAQUINA Á GASTAR MENOS MEMORIA.
   @override
   void initState() {
-    _getTarefas();
-
     super.initState();
+    _getTarefas();
   }
 
   Future<void> _getTarefas() async {
-    setState(() {
-      isLoading = true;
-    });
+    setState(() => isLoading = true);
+
     var dio = Dio(
       BaseOptions(
-        connectTimeout: Duration(seconds: 30),
-        baseUrl: 'https://6912665e52a60f10c8218ab0.mockapi.io/api/v1',
+        connectTimeout: const Duration(seconds: 30),
+        baseUrl: 'https://6912665e52a60f10c8218ab7.mockapi.io/api/v1',
       ),
     );
+
     var response = await dio.get('/tarefa');
 
-    await Future.delayed(Duration(seconds: 2));
+    // Delay fake loading (optional)
+    await Future.delayed(const Duration(seconds: 2));
 
     var listaData = response.data as List;
 
-    for (var data in listaData) {
-      var tarefa = Tarefa(descricao: data['descricao'], titulo: data['titulo']);
-      tarefas.add(tarefa);
-    }
-    setState(() {
-      isLoading = false;
-    }); //RENDERIZA A TELA NOVAMENTE
-  }
+    tarefas = listaData
+        .map((data) => Tarefa(
+              titulo: data['titulo'],
+              descricao: data['descricao'],
+            ))
+        .toList();
 
-  @override
-  void dispose() {
-    super.dispose();
+    setState(() => isLoading = false);
   }
 
   @override
@@ -64,57 +59,42 @@ class _MyHomePageState extends State<MyHomePage> {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-
         title: Row(
           children: [
             Text(widget.title),
-            SizedBox(width: 8),
+            const SizedBox(width: 8),
             SubtituloWidget(label: widget.subtitulo),
           ],
         ),
       ),
 
       body: isLoading
-          ? Center(child: CircularProgressIndicator())
+          ? const Center(child: CircularProgressIndicator())
           : ListView.builder(
               itemCount: tarefas.length,
               itemBuilder: (context, index) {
                 return ListTile(
-                  leading: Icon(Icons.task),
+                  leading: const Icon(Icons.task),
                   title: Text(tarefas[index].titulo),
                   subtitle: Text(tarefas[index].descricao),
-                  trailing: Icon(Icons.arrow_right_alt_outlined),
+                  trailing: const Icon(Icons.arrow_right_alt_outlined),
                 );
               },
             ),
+
       floatingActionButton: FloatingActionButton(
         onPressed: _adicionarTarefa,
-        child: Icon(Icons.add),
+        child: const Icon(Icons.add),
       ),
     );
   }
 
   void _adicionarTarefa() {
     Navigator.of(context)
-        .push(
-          MaterialPageRoute(
-            builder: (context) {
-              return TarefaFormPage();
-            },
-          ),
-        )
+        .push(MaterialPageRoute(builder: (context) => TarefaFormPage()))
         .then((_) {
-          tarefas.clear();
-          _getTarefas();
-        });
-    //
-    //     }
-    //     var tarefa = Tarefa(descricao: descricaoTarefa, titulo: titulotarefa);
-
-    //     setState(() {
-    //       tarefas.add(tarefa);
-    //     });
-    //     controllerDescricao.clear();
-    //     controllerTitulo.clear();
+      tarefas.clear();
+      _getTarefas();
+    });
   }
 }
