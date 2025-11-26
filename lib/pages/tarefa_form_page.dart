@@ -94,14 +94,15 @@ class _TarefaFormPageState extends State<TarefaFormPage> {
       var dio = Dio(
         BaseOptions(
           connectTimeout: Duration(seconds: 30),
-          baseUrl: 'https://6912665e52a60f10c8218ab0.mockapi.io/api/v1',
+          baseUrl: 'https://6912665e52a60f10c8218ab7.mockapi.io/api/v1/tarefa',
         ),
       );
-      var response = await dio.post(
+      await dio.post(
         '/tarefa',
         data: {'titulo': titulotarefa, 'descricao': descricaoTarefa},
       );
       if (context.mounted) {
+        // ignore: use_build_context_synchronously
         Navigator.pop(context);
       }
     }
