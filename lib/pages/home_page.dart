@@ -5,16 +5,13 @@ import 'package:flutter_application_1/pages/tarefa_form_page.dart';
 import 'package:flutter_application_1/widgets/subtitulo_widget.dart';
 
 class MyHomePage extends StatefulWidget {
-  MyHomePage({super.key, required this.title, required this.subtitulo});
+  const MyHomePage({required this.title, required this.subtitulo, super.key});
 
   final String title;
   final String subtitulo;
 
   @override
   State<MyHomePage> createState() => _MyHomePageState();
-}
-
-class StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {

@@ -5,7 +5,6 @@
 // gestures. You can also use WidgetTester to find child widgets in the widget
 // tree, read text, and verify that the values of widget properties are correct.
 
-import 'package:flutter/material.dart';
 // In some environments the `flutter_test` package may not be available.
 // Provide minimal local stubs so the test file can be analyzed/compiled
 // without depending on the package. These stubs mirror enough of the
@@ -27,7 +26,6 @@ Future<void> testWidgets(String description, TestCallback callback) async {
   await callback(tester);
 }
 
-import 'package:flutter_application_1/main.dart';
 
 void main() {
   testWidgets('Counter increments smoke test', (WidgetTester tester) async {
